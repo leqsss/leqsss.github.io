@@ -1,973 +1,1019 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>하지영 | Developer Portfolio</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@100;200;300;400;500;600;700;800;900&display=swap');
-
-:root {
-  --main: #303030;
-  --sub: #666;
-  --bg: #fff;
-  --line: #e8e8e8;
-  --point: #f5f5f5;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  font-family: 'Pretendard', sans-serif;
-  color: var(--main);
-  background: var(--bg);
-  line-height: 1.6;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* NAVIGATION */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  height: 65px;
-  background: rgba(255,255,255,.96);
-  border-bottom: 1px solid #eee;
-}
-
-.nav {
-  max-width: 1100px;
-  height: 100%;
-  margin: auto;
-  padding: 0 25px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-size: 19px;
-  font-weight: 800;
-}
-
-.nav-menu {
-  display: flex;
-  gap: 30px;
-  list-style: none;
-}
-
-.nav-menu a {
-  font-size: 14px;
-  font-weight: 600;
-  color: #777;
-  transition: .2s;
-}
-
-.nav-menu a:hover {
-  color: #111;
-}
-
-.menu-btn {
-  display: none;
-  border: 0;
-  background: none;
-  font-size: 25px;
-  cursor: pointer;
-}
-
-/* COMMON */
-
-.container {
-  width: 100%;
-  max-width: 1000px;
-  margin: auto;
-  padding: 0 25px;
-}
-
-section {
-  padding: 85px 0;
-}
-
-.section-title {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-title h2 {
-  font-size: 29px;
-  font-weight: 800;
-  letter-spacing: -.8px;
-}
-
-.section-title p {
-  font-size: 14px;
-  color: #999;
-  margin-top: 7px;
-}
-
-.section-icon {
-  display: block;
-  width: 38px;
-  height: 38px;
-  margin: 15px auto 0;
-  border: 1px solid #ddd;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #777;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 570px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border-bottom: 1px solid var(--line);
-  padding: 70px 20px;
-}
-
-.hero-sub {
-  font-size: 15px;
-  color: #888;
-  font-weight: 500;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  font-weight: 800;
-  letter-spacing: -3px;
-  line-height: 1.2;
-  margin: 15px 0;
-}
-
-.hero h1 span {
-  color: #999;
-}
-
-.hero p {
-  font-size: 17px;
-  color: #777;
-}
-
-.hero-btn {
-  margin-top: 35px;
-  padding: 11px 24px;
-  border: 1px solid #333;
-  border-radius: 30px;
-  font-size: 14px;
-  transition: .2s;
-}
-
-.hero-btn:hover {
-  background: #333;
-  color: white;
-}
-
-/* ABOUT ME */
-
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px 25px;
-}
-
-.about-item {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.about-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #f4f4f4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: #555;
-  font-size: 18px;
-}
-
-/* 나중에 직접 아이콘 이미지 삽입 가능 */
-.about-icon img {
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
-}
-
-.about-text span {
-  display: block;
-  font-size: 13px;
-  color: #999;
-  margin-bottom: 3px;
-}
-
-.about-text strong {
-  font-size: 15px;
-  font-weight: 650;
-}
-
-/* SKILLS */
-
-.skills-section {
-  background: #fafafa;
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.skill-card {
-  background: white;
-  border: 1px solid #eaeaea;
-  border-radius: 10px;
-  padding: 25px;
-}
-
-.skill-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.skill-icon {
-  width: 38px;
-  height: 38px;
-  background: #f2f2f2;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-}
-
-.skill-heading h3 {
-  font-size: 17px;
-  font-weight: 750;
-}
-
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skill-tags span {
-  padding: 7px 12px;
-  background: #f5f5f5;
-  border-radius: 5px;
-  font-size: 13px;
-  color: #555;
-}
-
-/* ARCHIVING */
-
-.archive-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.archive-card {
-  border: 1px solid #e5e5e5;
-  border-radius: 10px;
-  padding: 25px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  transition: .2s;
-}
-
-.archive-card:hover {
-  border-color: #999;
-  transform: translateY(-3px);
-}
-
-.archive-logo {
-  width: 65px;
-  height: 65px;
-  background: #f4f4f4;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.archive-logo img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-}
-
-.archive-info h3 {
-  font-size: 16px;
-  margin-bottom: 3px;
-}
-
-.archive-info p {
-  font-size: 13px;
-  color: #888;
-}
-
-/* PROJECTS */
-
-.projects-section {
-  background: #fafafa;
-}
-
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-.project-card {
-  background: white;
-  border: 1px solid #e6e6e6;
-  border-radius: 10px;
-  padding: 30px;
-}
-
-.project-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 17px;
-}
-
-.project-header h3 {
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.project-date {
-  font-size: 13px;
-  color: #999;
-  white-space: nowrap;
-}
-
-.project-image {
-  width: 100%;
-  min-height: 180px;
-  background: #f3f3f3;
-  border-radius: 7px;
-  margin-bottom: 22px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #aaa;
-  font-size: 14px;
-}
-
-/* 이미지 삽입 시 */
-.project-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 7px;
-}
-
-.project-description {
-  font-size: 15px;
-  color: #666;
-  margin-bottom: 18px;
-}
-
-.project-details {
-  list-style: none;
-  margin-bottom: 20px;
-}
-
-.project-details li {
-  position: relative;
-  padding-left: 15px;
-  font-size: 14px;
-  color: #555;
-  margin-bottom: 7px;
-}
-
-.project-details li::before {
-  content: "•";
-  position: absolute;
-  left: 0;
-  color: #999;
-}
-
-.project-role {
-  font-size: 13px;
-  color: #777;
-  margin-bottom: 15px;
-}
-
-.project-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.project-stack span {
-  background: #f2f2f2;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-}
-
-/* CAREER */
-
-.career-list {
-  border-left: 2px solid #eee;
-  margin-left: 10px;
-  padding-left: 30px;
-}
-
-.career-item {
-  position: relative;
-  margin-bottom: 35px;
-}
-
-.career-item::before {
-  content: "";
-  position: absolute;
-  left: -38px;
-  top: 6px;
-  width: 12px;
-  height: 12px;
-  background: #555;
-  border: 3px solid white;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #ddd;
-}
-
-.career-date {
-  color: #999;
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.career-item h3 {
-  font-size: 18px;
-  margin-bottom: 5px;
-}
-
-.career-item p {
-  font-size: 14px;
-  color: #777;
-}
-
-/* FOOTER */
-
-footer {
-  background: #333;
-  color: white;
-  text-align: center;
-  padding: 45px 20px;
-}
-
-footer h2 {
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-footer p {
-  color: #aaa;
-  font-size: 13px;
-}
-
-/* TOP BUTTON */
-
-.top-btn {
-  position: fixed;
-  right: 25px;
-  bottom: 25px;
-  width: 43px;
-  height: 43px;
-  border: none;
-  border-radius: 50%;
-  background: #333;
-  color: white;
-  cursor: pointer;
-  display: none;
-}
-
-/* MOBILE */
-
-@media(max-width: 700px) {
-  .menu-btn {
-    display: block;
-  }
-
-  .nav-menu {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    width: 100%;
-    background: white;
-    flex-direction: column;
-    padding: 25px;
-    gap: 20px;
-    border-bottom: 1px solid #eee;
-  }
-
-  .nav-menu.open {
-    display: flex;
-  }
-
-  .hero {
-    min-height: 480px;
-  }
-
-  .hero h1 {
-    letter-spacing: -2px;
-  }
-
-  section {
-    padding: 65px 0;
-  }
-
-  .about-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px 12px;
-  }
-
-  .about-item {
-    gap: 9px;
-  }
-
-  .about-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .about-text strong {
-    font-size: 13px;
-  }
-
-  .skills-grid,
-  .archive-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card {
-    padding: 20px;
-  }
-
-  .project-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 3px;
-  }
-}
-
-@media(max-width: 380px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>leqsss | 개발자 포트폴리오</title>
+  <!-- Google Fonts: Black Han Sans (제목용) & Noto Sans KR (본문용) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome (아이콘용) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ========================
+       1. 기본 리셋 및 폰트 설정
+       ======================== */
+    :root {
+      --font-title: 'Black Han Sans', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+      --color-primary: #f4623a;
+      --color-dark: #222222;
+      --color-yellow: #f9c51d;
+      --color-blue: #1d809f;
+      --color-light-gray: #f5f5f5;
+      --text-main: #333333;
+      --text-muted: #6c757d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========================
+       2. 상단 네비게이션 (Header)
+       ======================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all 0.3s ease;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    header.scrolled {
+      background-color: #ffffff;
+      color: #222222;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+    }
+
+    .logo:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-menu a:hover {
+      color: var(--color-primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* ========================
+       3. 인트로 히어로 (Masthead)
+       ======================== */
+    .masthead {
+      position: relative;
+      min-height: 550px;
+      background: linear-gradient(rgba(34, 34, 34, 0.82), rgba(34, 34, 34, 0.82)),
+                  url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      padding: 140px 20px 100px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-title);
+      font-size: 3.5rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .masthead-divider {
+      width: 55px;
+      height: 4px;
+      background-color: var(--color-primary);
+      margin: 25px auto;
+      border: none;
+    }
+
+    .masthead-desc {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      font-weight: 500;
+    }
+
+    .btn-more {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      padding: 15px 32px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .btn-more:hover {
+      background-color: #d94e28;
+      transform: translateY(-2px);
+    }
+
+    /* ========================
+       4. 공통 섹션 타이틀 스타일
+       ======================== */
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 2.8rem;
+      font-weight: 400;
+      display: inline-block;
+      border-bottom: 2px solid #cccccc;
+      padding-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .section-title.white {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ========================
+       5. ABOUT ME 섹션
+       ======================== */
+    #about {
+      background-color: #ffffff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .about-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .about-icon {
+      font-size: 2rem;
+      color: #222222;
+      width: 40px;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .about-info h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .about-info p {
+      font-size: 1rem;
+      color: #444444;
+    }
+
+    /* ========================
+       6. SKILLS 섹션
+       ======================== */
+    #skills {
+      background-color: var(--color-yellow);
+    }
+
+    .skills-masonry {
+      column-count: 3;
+      column-gap: 25px;
+    }
+
+    .skill-card {
+      break-inside: avoid;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill-category {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--color-primary);
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #ffffff;
+      background-color: #333333;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 기술 스택별 포인트 컬러 예시 */
+    .badge.html { background-color: #e34f26; }
+    .badge.css { background-color: #1572b6; }
+    .badge.js { background-color: #f7df1e; color: #222; }
+    .badge.ts { background-color: #3178c6; }
+    .badge.react { background-color: #61dafb; color: #222; }
+    .badge.java { background-color: #007396; }
+    .badge.spring { background-color: #6db33f; }
+    .badge.node { background-color: #339933; }
+    .badge.python { background-color: #3776ab; }
+    .badge.mysql { background-color: #4479a1; }
+    .badge.git { background-color: #f05032; }
+    .badge.docker { background-color: #2496ed; }
+
+    /* ========================
+       7. ARCHIVING 섹션
+       ======================== */
+    #archiving {
+      background-color: var(--color-dark);
+      color: #ffffff;
+    }
+
+    .archiving-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .archive-card {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 35px;
+      transition: transform 0.25s ease;
+      display: block;
+    }
+
+    .archive-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .archive-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .archive-url {
+      color: #258ddb;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .archive-card:hover .archive-url {
+      text-decoration: underline;
+    }
+
+    .archive-desc {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .archive-list li {
+      position: relative;
+      padding-left: 15px;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .archive-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #222;
+      font-weight: bold;
+    }
+
+    /* ========================
+       8. PROJECTS 섹션
+       ======================== */
+    #projects {
+      background-color: var(--color-blue);
+    }
+
+    .project-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 45px;
+      margin-bottom: 45px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .project-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .project-title {
+      font-family: var(--font-title);
+      font-size: 2.2rem;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .project-period {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .project-body {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .project-image-box {
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #fafafa;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-weight: 700;
+    }
+
+    .project-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-summary {
+      font-size: 1.05rem;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .project-meta-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .meta-label {
+      font-weight: 800;
+      color: #222;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-value a {
+      color: #258ddb;
+      word-break: break-all;
+    }
+
+    .meta-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========================
+       9. CAREER / EDUCATION 섹션
+       ======================== */
+    #career {
+      background-color: var(--color-light-gray);
+    }
+
+    .career-item {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+      max-width: 960px;
+      margin: 0 auto 50px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .career-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .career-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 50%;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+      border: 1px solid #e0e0e0;
+      font-weight: 900;
+      font-size: 1.2rem;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .career-right h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .career-period {
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .career-desc {
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .career-detail-title {
+      font-weight: 800;
+      border-left: 4px solid #222;
+      padding-left: 10px;
+      margin: 18px 0 8px;
+    }
+
+    .career-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .career-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+    }
+
+    /* ========================
+       10. 푸터 (Footer)
+       ======================== */
+    footer {
+      background-color: var(--color-dark);
+      color: #aaaaaa;
+      text-align: center;
+      padding: 45px 20px;
+      font-size: 0.9rem;
+    }
+
+    .footer-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .footer-icons a {
+      width: 44px;
+      height: 44px;
+      background-color: #ffffff;
+      color: var(--color-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+    }
+
+    .footer-icons a:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ========================
+       11. 반응형 미디어 쿼리
+       ======================== */
+    @media (max-width: 992px) {
+      .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .skills-masonry {
+        column-count: 2;
+      }
+      .project-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .masthead-title {
+        font-size: 2.4rem;
+      }
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        color: #222222;
+        padding: 20px;
+        gap: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .about-grid,
+      .archiving-grid,
+      .career-item {
+        grid-template-columns: 1fr;
+      }
+      .skills-masonry {
+        column-count: 1;
+      }
+      .project-card {
+        padding: 25px;
+      }
+      .project-meta-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-  <nav class="nav">
-    <a href="#home" class="logo">HJ's Portfolio</a>
-
-    <button class="menu-btn" id="menuBtn">☰</button>
-
-    <ul class="nav-menu" id="navMenu">
-      <li><a href="#about">About me</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#archiving">Archiving</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#career">Career</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
-
-<!-- MAIN -->
-
-<section class="hero" id="home">
-  <p class="hero-sub">개발자 포트폴리오</p>
-
-  <h1>
-    안녕하세요.<br>
-    <span>성장하는 개발자</span><br>
-    하지영입니다.
-  </h1>
-
-  <p>끊임없이 배우고 고민하며 더 나은 서비스를 만드는 개발자입니다.</p>
-
-  <a href="#about" class="hero-btn">더 알아보기 ↓</a>
-</section>
-
-<!-- ABOUT ME -->
-
-<section id="about">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>ABOUT ME</h2>
-      <div class="section-icon">⌘</div>
+  <!-- ========================
+       상단 네비게이션
+       ======================== -->
+  <header id="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">leqsss's Portfolio</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about">About me</a>
+        <a href="#skills">Skills</a>
+        <a href="#archiving">Archiving</a>
+        <a href="#projects">Projects</a>
+        <a href="#career">Career</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="about-grid">
-
-      <div class="about-item">
-        <div class="about-icon">♙</div>
-        <div class="about-text">
-          <span>이름</span>
-          <strong>하지영</strong>
-        </div>
-      </div>
-
-      <div class="about-item">
-        <div class="about-icon">▦</div>
-        <div class="about-text">
-          <span>생년월일</span>
-          <strong>생년월일 입력</strong>
-        </div>
-      </div>
-
-      <div class="about-item">
-        <div class="about-icon">⌖</div>
-        <div class="about-text">
-          <span>위치</span>
-          <strong>지역 입력</strong>
-        </div>
-      </div>
-
-      <div class="about-item">
-        <div class="about-icon">☎</div>
-        <div class="about-text">
-          <span>연락처</span>
-          <strong>연락처 입력</strong>
-        </div>
-      </div>
-
-      <div class="about-item">
-        <div class="about-icon">✉</div>
-        <div class="about-text">
-          <span>이메일</span>
-          <strong>이메일 입력</strong>
-        </div>
-      </div>
-
-      <div class="about-item">
-        <div class="about-icon">▤</div>
-        <div class="about-text">
-          <span>학력</span>
-          <strong>대학교 / 전공 입력</strong>
-        </div>
-      </div>
-
+  <!-- ========================
+       인트로 영역 (Masthead)
+       ======================== -->
+  <div class="masthead">
+    <div class="container">
+      <h1 class="masthead-title">
+        - [이름 입력] -<br />
+        [직무 키워드 입력] 개발자 포트폴리오
+      </h1>
+      <hr class="masthead-divider" />
+      <p class="masthead-desc">
+        안녕하세요.<br />
+        [본인을 표현하는 핵심 한 줄 소개를 입력해 주세요.]
+      </p>
+      <a href="#about" class="btn-more">더 알아보기 ↓</a>
     </div>
   </div>
-</section>
 
-<!-- SKILLS -->
-
-<section class="skills-section" id="skills">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>SKILLS</h2>
-      <div class="section-icon">⌘</div>
-    </div>
-
-    <div class="skills-grid">
-
-      <div class="skill-card">
-        <div class="skill-heading">
-          <div class="skill-icon">💻</div>
-          <h3>Language</h3>
+  <!-- ========================
+       1. ABOUT ME
+       ======================== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">ABOUT ME</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-item">
+          <div class="about-icon"><i class="fas fa-user"></i></div>
+          <div class="about-info">
+            <h4>이름</h4>
+            <p>[홍길동]</p>
+          </div>
         </div>
-        <div class="skill-tags">
-          <span>JavaScript</span>
-          <span>Python</span>
-          <span>Java</span>
-          <span>SQL</span>
-          <span>HTML</span>
-          <span>CSS</span>
+        <div class="about-item">
+          <div class="about-icon"><i class="fas fa-calendar"></i></div>
+          <div class="about-info">
+            <h4>생년월일</h4>
+            <p>[00.00.00]</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="about-info">
+            <h4>위치</h4>
+            <p>[충청북도 충주시]</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon"><i class="fas fa-phone"></i></div>
+          <div class="about-info">
+            <h4>연락처</h4>
+            <p>[010-0000-0000]</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon"><i class="fas fa-envelope"></i></div>
+          <div class="about-info">
+            <h4>이메일</h4>
+            <p>[example@email.com]</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon"><i class="fas fa-pencil-alt"></i></div>
+          <div class="about-info">
+            <h4>학력</h4>
+            <p>[OO대학교 (OO공학과)]</p>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="skill-card">
-        <div class="skill-heading">
-          <div class="skill-icon">🎨</div>
-          <h3>Frontend</h3>
+  <!-- ========================
+       2. SKILLS
+       ======================== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">SKILLS</h2>
+      </div>
+      <div class="skills-masonry">
+        <!-- Frontend -->
+        <div class="skill-card">
+          <h3 class="skill-category">Frontend</h3>
+          <div class="skill-badges">
+            <span class="badge html">HTML5</span>
+            <span class="badge css">CSS3</span>
+            <span class="badge js">JavaScript (ES6+)</span>
+            <span class="badge ts">TypeScript</span>
+            <span class="badge react">React</span>
+          </div>
         </div>
-        <div class="skill-tags">
-          <span>React</span>
-          <span>HTML5</span>
-          <span>CSS3</span>
-          <span>JavaScript</span>
+
+        <!-- Backend -->
+        <div class="skill-card">
+          <h3 class="skill-category">Backend</h3>
+          <div class="skill-badges">
+            <span class="badge java">Java</span>
+            <span class="badge spring">Spring Boot</span>
+            <span class="badge node">Node.js</span>
+            <span class="badge python">Python</span>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div class="skill-card">
+          <h3 class="skill-category">Database</h3>
+          <div class="skill-badges">
+            <span class="badge mysql">MySQL</span>
+            <span class="badge">PostgreSQL</span>
+            <span class="badge">Redis</span>
+          </div>
+        </div>
+
+        <!-- Deployment & Version Control -->
+        <div class="skill-card">
+          <h3 class="skill-category">Deployment & Tools</h3>
+          <div class="skill-badges">
+            <span class="badge git">Git / GitHub</span>
+            <span class="badge docker">Docker</span>
+            <span class="badge">AWS (EC2, S3)</span>
+            <span class="badge">GitHub Actions</span>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="skill-card">
-        <div class="skill-heading">
-          <div class="skill-icon">⚙</div>
-          <h3>Backend / Database</h3>
-        </div>
-        <div class="skill-tags">
-          <span>사용 기술 입력</span>
-          <span>사용 기술 입력</span>
-          <span>사용 기술 입력</span>
-        </div>
+  <!-- ========================
+       3. ARCHIVING
+       ======================== -->
+  <section id="archiving">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title white">ARCHIVING</h2>
+      </div>
+      <div class="archiving-grid">
+        <!-- GitHub -->
+        <a href="https://github.com/leqsss" target="_blank" rel="noopener noreferrer" class="archive-card">
+          <div class="archive-header">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+          </div>
+          <span class="archive-url">github.com/leqsss</span>
+          <p class="archive-desc">소스 코드 저장소입니다.</p>
+          <ul class="archive-list">
+            <li>과거 프로젝트, 프로그램, 앱의 소스 코드</li>
+            <li>혼자서 코딩 연습을 위해 끄적이던 소스 코드</li>
+            <li>학부 시절 수강한 수업들의 코딩 과제 소스 코드</li>
+          </ul>
+        </a>
+
+        <!-- Tech Blog -->
+        <a href="https://velog.io" target="_blank" rel="noopener noreferrer" class="archive-card">
+          <div class="archive-header">
+            <i class="fas fa-book-open"></i>
+            <span>기술 블로그</span>
+          </div>
+          <span class="archive-url">[블로그 주소를 입력하세요]</span>
+          <p class="archive-desc">공부 및 지식 공유 목적의 블로그입니다.</p>
+          <ul class="archive-list">
+            <li>공부한 것을 진정한 나의 것으로 만들기 위한 기록</li>
+            <li>웹 개발자의 길을 걸으며 공부한 웹 관련 지식 정리</li>
+            <li>프로젝트 진행 중 마주친 트러블슈팅 과정 기록</li>
+          </ul>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       4. PROJECTS
+       ======================== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title white">PROJECTS</h2>
       </div>
 
-      <div class="skill-card">
-        <div class="skill-heading">
-          <div class="skill-icon">🛠</div>
-          <h3>Tools</h3>
-        </div>
-        <div class="skill-tags">
-          <span>Git</span>
-          <span>GitHub</span>
-          <span>VS Code</span>
-          <span>Figma</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ARCHIVING -->
-
-<section id="archiving">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>ARCHIVING</h2>
-      <div class="section-icon">⌘</div>
-    </div>
-
-    <div class="archive-grid">
-
-      <a href="https://github.com/leqsss"
-         target="_blank" class="archive-card">
-
-        <div class="archive-logo">
-          <!-- GitHub 로고 이미지 삽입 -->
-          GH
-        </div>
-
-        <div class="archive-info">
-          <h3>GitHub</h3>
-          <p>프로젝트 소스 코드 저장소</p>
-          <p>github.com/leqsss</p>
-        </div>
-
-      </a>
-
-      <a href="#" class="archive-card">
-
-        <div class="archive-logo">
-          <!-- 블로그 로고 이미지 삽입 -->
-          B
-        </div>
-
-        <div class="archive-info">
-          <h3>Blog</h3>
-          <p>개발 공부 및 지식 공유</p>
-          <p>블로그 주소 입력</p>
-        </div>
-
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-
-<section class="projects-section" id="projects">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>PROJECTS</h2>
-      <div class="section-icon">⌘</div>
-    </div>
-
-    <div class="project-list">
-
-      <!-- PROJECT 01 -->
-
-      <article class="project-card">
-
+      <!-- 프로젝트 1 (복사하여 프로젝트 개수만큼 추가하세요) -->
+      <div class="project-card">
         <div class="project-header">
-          <h3>CATCHAP</h3>
-          <span class="project-date">2026 · 팀 프로젝트</span>
+          <h3 class="project-title">[프로젝트 이름 1]</h3>
+          <p class="project-period">[2026.01 - 2026.03 (1인 개인 프로젝트)]</p>
         </div>
-
-        <div class="project-image">
-          <!-- 프로젝트 대표 이미지 삽입 -->
-          프로젝트 이미지 영역
+        <div class="project-body">
+          <div class="project-image-box">
+            <!-- 이미지를 넣으려면 아래 주석을 해제하고 경로를 입력하세요 -->
+            <!-- <img src="./images/project1.png" alt="프로젝트1 스크린샷" /> -->
+            <span>[프로젝트 대표 이미지 영역]</span>
+          </div>
+          <div>
+            <div class="project-summary">
+              <p><strong>[프로젝트 핵심 한 줄 설명을 작성하세요.]</strong></p>
+              <br />
+              <p>
+                [프로젝트를 기획하게 된 배경, 해결하고자 했던 문제, 그리고 본인이 구현한 핵심 기능과 성과를 자유롭게 작성해 주세요.]
+              </p>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> 주요 기능</div>
+              <div class="meta-value">[기능 A, 기능 B, 실시간 알림 및 대시보드 제공]</div>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> GitHub</div>
+              <div class="meta-value">
+                <a href="https://github.com/leqsss" target="_blank" rel="noopener noreferrer">
+                  github.com/leqsss/[저장소명]
+                </a>
+              </div>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> URL</div>
+              <div class="meta-value">
+                <a href="https://leqsss.github.io" target="_blank" rel="noopener noreferrer">
+                  https://leqsss.github.io
+                </a>
+              </div>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> Frontend</div>
+              <div class="meta-value">[HTML, CSS, JavaScript, React]</div>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> Backend</div>
+              <div class="meta-value">[Spring Boot, JPA, MySQL]</div>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> Deployment</div>
+              <div class="meta-value">[GitHub Pages / AWS EC2]</div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <p class="project-description">
-          온라인 콘텐츠의 실제 시청 여부를 검증하기 위한
-          시청 검증형 CAPTCHA 서비스
-        </p>
-
-        <ul class="project-details">
-          <li>프론트엔드 개발 담당</li>
-          <li>학생, 강사, 운영자 등 사용자 유형별 화면 구현</li>
-          <li>사용자 경험을 고려한 UI 및 화면 흐름 설계</li>
-          <li>프로젝트 주요 기능 개발 및 인터페이스 개선</li>
-        </ul>
-
-        <p class="project-role">
-          <strong>담당 업무 :</strong> Frontend Development
-        </p>
-
-        <div class="project-stack">
-          <span>사용 기술 입력</span>
-          <span>사용 기술 입력</span>
-          <span>사용 기술 입력</span>
-        </div>
-
-      </article>
-
-      <!-- PROJECT 02 -->
-
-      <article class="project-card">
-
+      <!-- 프로젝트 2 -->
+      <div class="project-card">
         <div class="project-header">
-          <h3>PROJECT 02</h3>
-          <span class="project-date">기간 입력 · 팀 프로젝트</span>
+          <h3 class="project-title">[프로젝트 이름 2]</h3>
+          <p class="project-period">[2025.09 - 2025.12 (4인 팀 프로젝트)]</p>
         </div>
-
-        <div class="project-image">
-          프로젝트 이미지 영역
+        <div class="project-body">
+          <div class="project-image-box">
+            <span>[프로젝트 대표 이미지 영역]</span>
+          </div>
+          <div>
+            <div class="project-summary">
+              <p><strong>[프로젝트 핵심 한 줄 설명을 작성하세요.]</strong></p>
+              <br />
+              <p>
+                [팀 프로젝트에서 본인이 맡은 역할(예: 백엔드 API 설계 및 DB 모델링, 프론트엔드 상태 관리 등)과 협업 경험을 중심으로 작성해 주세요.]
+              </p>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> 담당 역할</div>
+              <div class="meta-value">[회원 인증/인가 시스템 구축, REST API 개발]</div>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> GitHub</div>
+              <div class="meta-value">
+                <a href="https://github.com/leqsss" target="_blank" rel="noopener noreferrer">
+                  github.com/leqsss/[저장소명]
+                </a>
+              </div>
+            </div>
+            <div class="project-meta-row">
+              <div class="meta-label"><i class="fas fa-check"></i> Tech Stack</div>
+              <div class="meta-value">[TypeScript, Next.js, Node.js, PostgreSQL]</div>
+            </div>
+          </div>
         </div>
-
-        <p class="project-description">
-          프로젝트에 대한 설명을 작성하세요.
-        </p>
-
-        <ul class="project-details">
-          <li>프로젝트 개발 목적</li>
-          <li>주요 구현 기능</li>
-          <li>문제 해결 및 기여 내용</li>
-        </ul>
-
-        <p class="project-role">
-          <strong>담당 업무 :</strong> 담당 역할 입력
-        </p>
-
-        <div class="project-stack">
-          <span>기술 스택</span>
-          <span>기술 스택</span>
-        </div>
-
-      </article>
+      </div>
 
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CAREER -->
+  <!-- ========================
+       5. CAREER & EDUCATION
+       ======================== -->
+  <section id="career">
+    <div class="container">
+      <div class="section-title-wrap">
+        <h2 class="section-title">CAREER & EDUCATION</h2>
+      </div>
 
-<section id="career">
-  <div class="container">
+      <!-- 경력 / 교육 1 -->
+      <div class="career-item">
+        <div class="career-left">
+          <span>[기관 / 회사명]</span>
+        </div>
+        <div class="career-right">
+          <h3>[회사명 또는 교육과정명]</h3>
+          <span class="career-period">[2025.03 - 2025.08]</span>
+          <p class="career-desc">[해당 기관/회사에서 수행한 주된 역할이나 교육 과정의 핵심 목표를 요약하세요.]</p>
 
-    <div class="section-title">
-      <h2>CAREER</h2>
-      <div class="section-icon">⌘</div>
+          <div class="career-detail-title">[세부 활동 / 담당 업무 1]</div>
+          <ul class="career-list">
+            <li>[구체적으로 수행한 작업 및 기술적 성취를 기입하세요.]</li>
+            <li>[협업 방식이나 개선한 수치가 있다면 함께 적어주세요.]</li>
+          </ul>
+
+          <div class="career-detail-title">[세부 활동 / 담당 업무 2]</div>
+          <ul class="career-list">
+            <li>[추가적인 주요 활동 내역을 기입하세요.]</li>
+          </ul>
+        </div>
+      </div>
+
     </div>
+  </section>
 
-    <div class="career-list">
-
-      <article class="career-item">
-        <div class="career-date">2026</div>
-        <h3>스나이퍼팩토리 카카오 AIaaS 5기</h3>
-        <p>AIaaS 관련 교육 과정 수료</p>
-      </article>
-
-      <article class="career-item">
-        <div class="career-date">기간 입력</div>
-        <h3>대학교 / 전공</h3>
-        <p>학력 및 주요 활동 내용 입력</p>
-      </article>
-
-      <article class="career-item">
-        <div class="career-date">기간 입력</div>
-        <h3>자격증 및 수상 내역</h3>
-        <p>취득 자격증 및 수상 이력 입력</p>
-      </article>
-
+  <!-- ========================
+       푸터 (Footer)
+       ======================== -->
+  <footer>
+    <div class="footer-icons">
+      <a href="https://github.com/leqsss" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="mailto:example@email.com" aria-label="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
     </div>
-  </div>
-</section>
+    <p>© 2026. leqsss. All rights reserved.</p>
+  </footer>
 
-</main>
+  <!-- ========================
+       자바스크립트 (스크롤 헤더 & 모바일 메뉴)
+       ======================== -->
+  <script>
+    const header = document.getElementById('header');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
 
-<footer>
-  <h2>Thank you for visiting!</h2>
-  <p>하지영의 개발자 포트폴리오</p>
-  <p>© 2026 HA JIYOUNG. All rights reserved.</p>
-</footer>
+    // 스크롤 시 상단 헤더 스타일 변경
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
 
-<button class="top-btn" id="topBtn">↑</button>
+    // 모바일 메뉴 토글
+    mobileMenuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
 
-<script>
-const menuBtn = document.getElementById('menuBtn');
-const navMenu = document.getElementById('navMenu');
-
-menuBtn.addEventListener('click', () => {
-  navMenu.classList.toggle('open');
-});
-
-document.querySelectorAll('.nav-menu a').forEach(link => {
-  link.addEventListener('click', () => {
-    navMenu.classList.remove('open');
-  });
-});
-
-const topBtn = document.getElementById('topBtn');
-
-window.addEventListener('scroll', () => {
-  topBtn.style.display =
-    window.scrollY > 400 ? 'block' : 'none';
-});
-
-topBtn.addEventListener('click', () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-});
-</script>
-
+    // 모바일 메뉴 링크 클릭 시 메뉴 닫기
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+  </script>
 </body>
 </html>
